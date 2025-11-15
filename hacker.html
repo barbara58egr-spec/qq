@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YUSR-TEC - منصة الاختراق الذكي</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hack-panel {
+            background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .danger-warning {
+            background: #ff4444;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .target-input {
+            width: 100%;
+            padding: 12px;
+            background: #1f1f1f;
+            border: 2px solid #ff0000;
+            color: #fff;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .hack-button {
+            background: linear-gradient(45deg, #ff0000, #ff4444);
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+
+        .hack-button:hover {
+            background: linear-gradient(45deg, #ff4444, #ff6666);
+            transform: scale(1.05);
+        }
+
+        .exploit-output {
+            background: #000;
+            border: 2px solid #ff0000;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .payload-section {
+            background: #1a0000;
+            border: 1px solid #ff4444;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .attack-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: #2a0000;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #ff4444;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            color: #ff0000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="YUSR-BLACK.png" alt="YUSR-TEC Logo" class="logo">
+        <h1>🔴 منصة الاختراق الذكي - YUSR-TEC</h1>
+        <nav style="margin-top: 15px;">
+            <button onclick="window.location.href='index.html'" style="background: #666;">🏠 الصفحة الرئيسية</button>
+            <button onclick="window.location.href='reports.html'" style="background: #666; margin: 0 10px;">📊 التقارير</button>
+            <button onclick="window.location.href='hacker.html'" class="hack-button">⚡ الاختراق الذكي</button>
+            <button onclick="window.location.href='targets.html'" style="background: #ff6600; margin: 0 10px;">👑 الأهداف المخترقة</button>
+            <button onclick="window.location.href='analysis.html'" style="background: #cc00cc; margin: 0 10px;">🧠 التحليل المتقدم</button>
+            <button onclick="window.location.href='target-details.html'" style="background: #0066cc; margin: 0 10px;">🎯 تفاصيل الهدف</button>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="danger-warning">
+            ⚠️ تحذير: هذه الأداة للأغراض التعليمية والاختبار الأمني فقط. استخدمها على الأنظمة المملوكة لك فقط ⚠️
+        </div>
+
+        <div class="hack-panel">
+            <h2>🎯 اختيار الهدف</h2>
+            <label>نوع الهدف:</label>
+            <select id="targetType" class="target-input">
+                <option value="network">🌐 شبكة/خادم</option>
+                <option value="webapp">💻 تطبيق ويب</option>
+                <option value="domain">🏷️ دومين</option>
+                <option value="api">🔌 API</option>
+                <option value="mobile">📱 تطبيق جوال</option>
+                <option value="android">🤖 هاتف أندرويد</option>
+                <option value="ios">📱 هاتف آيفون</option>
+                <option value="iot">🏠 جهاز IoT</option>
+            </select>
+
+            <label>الهدف:</label>
+            <input type="text" id="hackTarget" class="target-input" placeholder="مثال: 192.168.1.1 أو example.com">
+
+            <label>نوع الهجوم:</label>
+            <select id="attackType" class="target-input">
+                <option value="auto">🤖 تلقائي - دع الAI يختار</option>
+                <option value="reconnaissance">🔍 استطلاع</option>
+                <option value="vulnerability-scan">🛡️ فحص الثغرات</option>
+                <option value="exploit">⚡ استغلال</option>
+                <option value="post-exploit">👑 ما بعد الاستغلال</option>
+                <option value="social-engineering">🎭 هندسة اجتماعية</option>
+                <option value="dos">💥 إنكار الخدمة</option>
+                <option value="mitm">🕸️ هجوم الوسط</option>
+                <option value="privilege-escalation">⬆️ تصعيد الصلاحيات</option>
+            </select>
+
+            <button onclick="startAIHack()" class="hack-button">🚀 بدء الهجوم الذكي</button>
+            <button onclick="generatePayloads()" class="hack-button">🧨 إنشاء حمولات</button>
+            <button onclick="clearResults()" style="background: #666;">🧹 مسح النتائج</button>
+        </div>
+
+        <div class="attack-stats" id="attackStats" style="display: none;">
+            <div class="stat-box">
+                <div class="stat-value" id="attacksLaunched">0</div>
+                <div>هجمات مطلقة</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="vulnerabilitiesExploited">0</div>
+                <div>ثغرات مستغلة</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="successRate">0%</div>
+                <div>معدل النجاح</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="timeElapsed">00:00</div>
+                <div>الوقت المنقضي</div>
+            </div>
+        </div>
+
+        <div class="payload-section" id="payloadSection" style="display: none;">
+            <h3>🧨 الحمولات المُولدة</h3>
+            <div id="generatedPayloads"></div>
+        </div>
+
+        <div class="hack-panel" id="androidSection" style="display: none;">
+            <h2>🤖 أدوات اختراق الأندرويد المتقدمة</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                <button onclick="generateAndroidPayload()" class="hack-button">📱 إنشاء تروجان أندرويد</button>
+                <button onclick="startADBExploit()" class="hack-button">⚡ استغلال ADB</button>
+                <button onclick="socialEngineeringAttack()" class="hack-button">🎭 هندسة اجتماعية</button>
+                <button onclick="wifiPineapple()" class="hack-button">📡 WiFi Pineapple</button>
+                <button onclick="bluetoothHack()" class="hack-button">🔵 استغلال البلوتوث</button>
+                <button onclick="smsPhishing()" class="hack-button">📧 SMS Phishing</button>
+            </div>
+
+            <div class="payload-section">
+                <h4>🛠️ أدوات متقدمة</h4>
+                <label>رقم الهاتف المستهدف:</label>
+                <input type="text" id="phoneNumber" class="target-input" placeholder="+966501234567">
+
+                <label>نوع الاستغلال:</label>
+                <select id="androidExploitType" class="target-input">
+                    <option value="trojan">📱 تروجان متقدم</option>
+                    <option value="keylogger">⌨️ Keylogger</option>
+                    <option value="camera-spy">📸 تجسس الكاميرا</option>
+                    <option value="mic-spy">🎤 تجسس الميكروفون</option>
+                    <option value="location-tracker">📍 تتبع الموقع</option>
+                    <option value="sms-intercept">📧 اعتراض الرسائل</option>
+                    <option value="call-recorder">📞 تسجيل المكالمات</option>
+                    <option value="data-theft">💾 سرقة البيانات</option>
+                </select>
+
+                <button onclick="executeAndroidHack()" class="hack-button">🚀 تنفيذ الهجوم</button>
+            </div>
+        </div>
+
+        <div class="exploit-output" id="hackOutput" style="display: none;"></div>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <button onclick="exportHackReport()" style="background: #ff6600; color: #fff; padding: 12px 25px; border: none; border-radius: 5px;">📤 تصدير تقرير الاختراق</button>
+                <button onclick="startAutonomousAI()" style="background: #ff6600; margin-left: 10px;">🤖 تشغيل الذكاء الاصطناعي المستقل</button>
+                <button onclick="stopAutonomousAI()" style="background: #ff0000; margin-left: 10px;">⏹️ إيقاف الذكاء الاصطناعي</button>
+            </div>
+        </div>
+
+        <!-- Autonomous AI Status Panel -->
+        <div id="aiStatusPanel" style="background: #001122; border: 2px solid #00ff00; border-radius: 10px; padding: 20px; margin: 20px 0; display: none;">
+            <h3 style="color: #00ff00;">🤖 حالة الذكاء الاصطناعي المستقل</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0;">
+                <div style="text-align: center;">
+                    <div style="color: #888;">الأهداف المكتشفة</div>
+                    <div id="aiDiscoveredTargets" style="color: #00ff00; font-size: 24px; font-weight: bold;">0</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="color: #888;">الأنظمة المخترقة</div>
+                    <div id="aiCompromisedSystems" style="color: #ff4444; font-size: 24px; font-weight: bold;">0</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="color: #888;">البيانات المسربة</div>
+                    <div id="aiDataExfiltrated" style="color: #ffaa00; font-size: 24px; font-weight: bold;">0 MB</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="color: #888;">حالة الذكاء الاصطناعي</div>
+                    <div id="aiCurrentStatus" style="color: #00ffff; font-size: 18px; font-weight: bold;">نشط</div>
+                </div>
+            </div>
+            <div id="aiCurrentActivity" style="background: #000; padding: 15px; border-radius: 5px; color: #00ff00; font-family: monospace; font-size: 14px; max-height: 200px; overflow-y: auto;">
+                🤖 الذكاء الاصطناعي جاهز للبدء...
+            </div>
+        </div>
+
+    <script src="hacker.js"></script>
+</body>
+</html>
